@@ -1,0 +1,1 @@
+ALTER TABLE "Vacancy" RENAME COLUMN "ssalaryFrom" TO "salaryFrom";

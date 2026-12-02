@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: marketai-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: marketai
+      POSTGRES_PASSWORD: marketai_password
+      POSTGRES_DB: marketai
+    ports:
+      - "5433:5432"
+    volumes:
+      - marketai_data:/var/lib/postgresql/data
+
+volumes:
+  marketai_data:

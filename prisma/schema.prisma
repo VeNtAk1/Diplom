@@ -1,0 +1,62 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Vacancy {
+  id           String   @id @default(cuid())
+  source       String
+  externalId   String
+
+  title        String
+  company      String?
+  city         String?
+
+  salaryFrom   Int?
+  salaryTo     Int?
+  currency     String?
+  salaryPeriod String?
+
+  experience   String?
+  employment   String?
+  schedule     String?
+
+  description  String?
+  originalUrl  String
+
+  publishedAt  DateTime?
+  fetchedAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  status       String   @default("active")
+
+  analysis     VacancyAnalysis?
+
+  createdAt    DateTime @default(now())
+
+  @@unique([source, externalId])
+  @@index([city])
+  @@index([title])
+  @@index([status])
+}
+
+model VacancyAnalysis {
+  id              String   @id @default(cuid())
+  vacancyId       String   @unique
+
+  level           String?
+  category        String?
+  skills          Json?
+  requirements    Json?
+  summary         String?
+
+  analyzedAt      DateTime @default(now())
+  model           String?
+
+  vacancy         Vacancy  @relation(fields: [vacancyId], references: [id], onDelete: Cascade)
+}
